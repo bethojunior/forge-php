@@ -1,0 +1,85 @@
+#!/usr/bin/env php
+<?php
+
+if ($argc < 2) {
+    echo "Forge - CLI para Slim PHP\n";
+    echo "\n";
+    echo "Uso:\n";
+    echo "  artisan <command> [options]\n";
+    echo "\n";
+    echo "Comandos disponíveis:\n";
+    echo "  make:migration <name>     Criar uma nova migration\n";
+    echo "  make:model <name>         Criar um novo modelo\n";
+    echo "  make:controller <name>    Criar um novo controller\n";
+    echo "  migrate                   Executar migrations pendentes\n";
+    echo "  migrate:rollback          Reverter última batch de migrations\n";
+    echo "  migrate:reset             Reverter todas as migrations\n";
+    echo "  migrate:refresh           Reverter e executar todas as migrations\n";
+    echo "  db:seed                   Executar seeders\n";
+    echo "  serve                     Iniciar servidor de desenvolvimento\n";
+    echo "\n";
+    exit(1);
+}
+
+$command = $argv[1];
+
+switch ($command) {
+    case 'make:migration':
+        if (!isset($argv[2])) {
+            echo "Erro: Nome da migration é obrigatório\n";
+            echo "Uso: artisan make:migration <name>\n";
+            exit(1);
+        }
+        require_once __DIR__ . '/scripts/create-migration.php';
+        break;
+        
+    case 'make:model':
+        if (!isset($argv[2])) {
+            echo "Erro: Nome do modelo é obrigatório\n";
+            echo "Uso: artisan make:model <name>\n";
+            exit(1);
+        }
+        require_once __DIR__ . '/scripts/create-model.php';
+        break;
+        
+    case 'make:controller':
+        if (!isset($argv[2])) {
+            echo "Erro: Nome do controller é obrigatório\n";
+            echo "Uso: artisan make:controller <name>\n";
+            exit(1);
+        }
+        require_once __DIR__ . '/scripts/create-controller.php';
+        break;
+        
+    case 'migrate':
+        require_once __DIR__ . '/scripts/migrate.php';
+        break;
+        
+    case 'migrate:rollback':
+        require_once __DIR__ . '/scripts/migrate-rollback.php';
+        break;
+        
+    case 'migrate:reset':
+        require_once __DIR__ . '/scripts/migrate-reset.php';
+        break;
+        
+    case 'migrate:refresh':
+        require_once __DIR__ . '/scripts/migrate-refresh.php';
+        break;
+        
+    case 'db:seed':
+        require_once __DIR__ . '/scripts/seed.php';
+        break;
+        
+    case 'serve':
+        echo "Iniciando servidor de desenvolvimento...\n";
+        echo "Acesse: http://localhost:8000\n";
+        echo "Pressione Ctrl+C para parar\n";
+        system('php -S localhost:8000 -t public');
+        break;
+        
+    default:
+        echo "Comando não reconhecido: {$command}\n";
+        echo "Execute './forge' para ver os comandos disponíveis\n";
+        exit(1);
+}

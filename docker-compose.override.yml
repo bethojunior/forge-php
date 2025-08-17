@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  mysql:
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: slim_boilerplate
+      MYSQL_USER: slim_user
+      MYSQL_PASSWORD: slim_password
